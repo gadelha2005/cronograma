@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cronograma · Assessoria NR-1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F5F1;
+    --card:#FFFFFF;
+    --ink:#1E2A27;
+    --ink-soft:#5C6A64;
+    --ink-faint:#8A968F;
+    --line:#E1E6DE;
+    --line-soft:#EDF0EA;
+
+    --pine:#2C5D52;
+    --pine-deep:#1D4238;
+
+    /* Presencial — quinta */
+    --pres:#A66A16;
+    --pres-ink:#5E3A08;
+    --pres-soft:#F6EAD2;
+    --pres-line:#E7D3AE;
+
+    /* Online — sexta */
+    --onl:#2F6C81;
+    --onl-ink:#1B4453;
+    --onl-soft:#DEEBEF;
+    --onl-line:#C0DBE2;
+
+    --gold:#A6832C;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(30,42,39,.04), 0 8px 24px -14px rgba(30,42,39,.18);
+    --shadow-hover:0 2px 4px rgba(30,42,39,.06), 0 18px 40px -18px rgba(30,42,39,.28);
+    --font-display:"Newsreader", Georgia, "Times New Roman", serif;
+    --font-body:"Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--pres-soft);}
+
+  /* ---------- Sticky top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(243,245,241,.86);
+    backdrop-filter:saturate(160%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1080px; margin:0 auto; padding:12px 24px;
+    display:flex; align-items:center; gap:20px;
+  }
+  .brand{display:flex; align-items:baseline; gap:10px; white-space:nowrap;}
+  .brand b{font-family:var(--font-display); font-weight:600; font-size:18px; letter-spacing:.2px;}
+  .brand span{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint);}
+  .progress-wrap{margin-left:auto; display:flex; align-items:center; gap:12px; min-width:0;}
+  .progress-meta{font-size:12px; color:var(--ink-soft); white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .progress-meta b{color:var(--pine); font-weight:600;}
+  .bar{width:140px; height:7px; border-radius:99px; background:var(--line); overflow:hidden;}
+  .bar > i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--pine),#4c8a7a); border-radius:99px; transition:width .5s cubic-bezier(.2,.7,.2,1);}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px 80px;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:52px 0 30px;}
+  .eyebrow{font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--pine); font-weight:600; margin:0 0 16px;}
+  .hero h1{
+    font-family:var(--font-display); font-weight:500;
+    font-size:clamp(32px,5.4vw,54px); line-height:1.04; letter-spacing:-.01em;
+    margin:0 0 14px; max-width:16ch;
+  }
+  .hero p.lead{font-size:17px; color:var(--ink-soft); max-width:60ch; margin:0 0 26px;}
+
+  .meta-row{display:flex; flex-wrap:wrap; gap:10px 28px; align-items:flex-start; padding-top:22px; border-top:1px solid var(--line);}
+  .metric{display:flex; flex-direction:column; gap:2px;}
+  .metric b{font-family:var(--font-display); font-weight:600; font-size:24px; color:var(--pine); line-height:1;}
+  .metric span{font-size:12px; color:var(--ink-faint); letter-spacing:.04em;}
+  .co-chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:2px;}
+  .co-chip{display:inline-flex; align-items:center; gap:7px; background:var(--card); border:1px solid var(--line); border-radius:99px; padding:6px 13px 6px 10px; font-size:13px; font-weight:500;}
+  .dot{width:8px; height:8px; border-radius:99px; flex:none;}
+
+  /* ---------- Legend ---------- */
+  .legend{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:8px 0 30px;}
+  .leg-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; display:flex; gap:15px; align-items:flex-start; position:relative; overflow:hidden;}
+  .leg-card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:5px;}
+  .leg-card.pres::before{background:var(--pres);}
+  .leg-card.onl::before{background:var(--onl);}
+  .leg-ico{width:42px; height:42px; border-radius:12px; display:grid; place-items:center; flex:none;}
+  .leg-card.pres .leg-ico{background:var(--pres-soft); color:var(--pres-ink);}
+  .leg-card.onl .leg-ico{background:var(--onl-soft); color:var(--onl-ink);}
+  .leg-ico svg{width:22px; height:22px;}
+  .leg-card h3{margin:0 0 3px; font-size:15px; font-weight:600;}
+  .leg-card h3 .tag-day{font-family:var(--font-body);}
+  .leg-card p{margin:0; font-size:13px; color:var(--ink-soft);}
+  .leg-card .when{font-weight:600; color:var(--ink);}
+
+  /* ---------- Controls ---------- */
+  .controls{position:sticky; top:56px; z-index:40; display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:12px 0; margin-bottom:8px; background:linear-gradient(var(--paper) 62%, rgba(243,245,241,0));}
+  .tabs{display:inline-flex; background:var(--card); border:1px solid var(--line); border-radius:99px; padding:4px;}
+  .tab{border:0; background:transparent; font-family:var(--font-body); font-size:13.5px; font-weight:600; color:var(--ink-soft); padding:8px 16px; border-radius:99px; cursor:pointer; white-space:nowrap; transition:all .2s;}
+  .tab[aria-selected="true"]{background:var(--pine); color:#fff;}
+  .filters{display:inline-flex; gap:7px; align-items:center;}
+  .filters .lbl{font-size:12px; color:var(--ink-faint); letter-spacing:.04em; margin-right:2px;}
+  .chip{border:1px solid var(--line); background:var(--card); font-family:var(--font-body); font-size:12.5px; font-weight:500; color:var(--ink-soft); padding:6px 13px; border-radius:99px; cursor:pointer; transition:all .18s; display:inline-flex; align-items:center; gap:7px;}
+  .chip .dot{width:7px; height:7px;}
+  .chip[aria-pressed="true"]{color:var(--ink); border-color:var(--ink-soft); background:#fff;}
+  .chip.pres[aria-pressed="true"]{border-color:var(--pres); background:var(--pres-soft); color:var(--pres-ink);}
+  .chip.onl[aria-pressed="true"]{border-color:var(--onl); background:var(--onl-soft); color:var(--onl-ink);}
+  .spacer{flex:1 1 auto;}
+  .toggle-all{border:0; background:transparent; color:var(--ink-soft); font-family:var(--font-body); font-size:12.5px; font-weight:500; cursor:pointer; text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line);}
+  .toggle-all:hover{color:var(--pine);}
+
+  /* ---------- Etapa intro ---------- */
+  .etapa-head{margin:26px 0 6px;}
+  .etapa-head .kicker{font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint); font-weight:600;}
+  .etapa-head h2{font-family:var(--font-display); font-weight:500; font-size:28px; margin:6px 0 6px;}
+  .etapa-head .sub{color:var(--ink-soft); font-size:14.5px; max-width:70ch; margin:0;}
+
+  /* ---------- Month block ---------- */
+  .month{margin-top:22px; border-top:1px solid var(--line); padding-top:20px;}
+  .month-head{display:flex; align-items:center; gap:14px; cursor:pointer; user-select:none;}
+  .m-index{font-family:var(--font-display); font-weight:600; font-size:15px; color:#fff; background:var(--pine); width:34px; height:34px; border-radius:10px; display:grid; place-items:center; flex:none;}
+  .month-head .m-title{font-family:var(--font-display); font-weight:600; font-size:20px; line-height:1.1;}
+  .month-head .m-focus{font-size:12.5px; color:var(--ink-soft);}
+  .m-range{margin-left:auto; font-size:12.5px; color:var(--ink-faint); font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .chev{width:20px; height:20px; color:var(--ink-faint); transition:transform .25s; flex:none;}
+  .month.collapsed .chev{transform:rotate(-90deg);}
+  .month.collapsed .weeks{display:none;}
+
+  .weeks{margin-top:16px; display:flex; flex-direction:column; gap:14px;}
+  .week{display:grid; grid-template-columns:70px 1fr; gap:14px; align-items:start;}
+  .week-tab{padding-top:6px;}
+  .week-tab .wk{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); font-weight:600;}
+  .week-tab .wn{font-family:var(--font-display); font-size:26px; font-weight:600; color:var(--pine); line-height:1;}
+  .sessions{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+
+  /* ---------- Session card ---------- */
+  .sess{position:relative; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 16px 15px 18px; box-shadow:var(--shadow); transition:box-shadow .2s, transform .2s, opacity .2s; overflow:hidden;}
+  .sess::before{content:""; position:absolute; left:0; top:0; bottom:0; width:5px;}
+  .sess.pres::before{background:var(--pres);}
+  .sess.onl::before{background:var(--onl);}
+  .sess:hover{box-shadow:var(--shadow-hover); transform:translateY(-2px);}
+  .sess.done{opacity:.62;}
+  .sess.done .s-title{text-decoration:line-through; text-decoration-color:var(--ink-faint);}
+
+  .s-top{display:flex; align-items:center; gap:12px; margin-bottom:11px;}
+  .date-badge{display:flex; flex-direction:column; align-items:center; justify-content:center; width:52px; height:56px; border-radius:12px; flex:none; line-height:1;}
+  .sess.pres .date-badge{background:var(--pres-soft); color:var(--pres-ink);}
+  .sess.onl .date-badge{background:var(--onl-soft); color:var(--onl-ink);}
+  .date-badge .dow{font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; opacity:.8;}
+  .date-badge .dnum{font-family:var(--font-display); font-size:24px; font-weight:600; margin:1px 0;}
+  .date-badge .dmes{font-size:9.5px; letter-spacing:.14em; font-weight:700; opacity:.75;}
+  .s-modinfo{min-width:0;}
+  .modtag{display:inline-flex; align-items:center; gap:6px; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:99px;}
+  .sess.pres .modtag{background:var(--pres-soft); color:var(--pres-ink);}
+  .sess.onl .modtag{background:var(--onl-soft); color:var(--onl-ink);}
+  .modtag svg{width:12px; height:12px;}
+  .s-time{font-size:12px; color:var(--ink-soft); margin-top:5px; font-variant-numeric:tabular-nums;}
+
+  .s-title{font-weight:600; font-size:14.5px; line-height:1.25; margin:0 0 5px; padding-right:26px;}
+  .s-desc{font-size:12.8px; color:var(--ink-soft); line-height:1.45; margin:0;}
+  .s-foot{display:flex; flex-wrap:wrap; gap:6px; margin-top:11px;}
+  .loc{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:500; color:var(--ink-soft); background:var(--line-soft); border-radius:8px; padding:4px 9px;}
+  .loc svg{width:12px; height:12px; opacity:.7;}
+  .obs{font-size:11.5px; color:var(--ink-soft); background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:8px 11px; margin-top:9px; line-height:1.4;}
+  .obs b{color:var(--pine); font-weight:600;}
+
+  /* check */
+  .check{position:absolute; top:14px; right:14px; width:24px; height:24px; border-radius:99px; border:1.6px solid var(--line); background:#fff; cursor:pointer; display:grid; place-items:center; transition:all .16s; padding:0;}
+  .check svg{width:14px; height:14px; color:#fff; opacity:0; transform:scale(.5); transition:all .16s;}
+  .check:hover{border-color:var(--pine);}
+  .sess.done .check{background:var(--pine); border-color:var(--pine);}
+  .sess.done .check svg{opacity:1; transform:scale(1);}
+
+  /* flag variants */
+  .sess.feriado{background:repeating-linear-gradient(135deg,#fff,#fff 10px,#faf8f4 10px,#faf8f4 20px); border-style:dashed;}
+  .sess.feriado::before{background:var(--ink-faint);}
+  .sess.feriado .check{display:none;}
+  .sess.feriado .modtag{background:#ECEDEA; color:var(--ink-soft);}
+  .sess.feriado .date-badge{background:#ECEDEA; color:var(--ink-soft);}
+  .sess.marco{border-color:var(--gold);}
+  .sess.marco::after{content:"Marco final"; position:absolute; top:14px; right:44px; font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gold);}
+
+  .recess{margin-top:14px; display:flex; align-items:center; gap:12px; background:var(--card); border:1px dashed var(--line); border-radius:var(--radius); padding:14px 18px; color:var(--ink-soft); font-size:13px;}
+  .recess svg{width:20px; height:20px; color:var(--ink-faint); flex:none;}
+  .recess b{color:var(--ink);}
+
+  /* ---------- Etapa 2 model ---------- */
+  .model{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px 22px; margin:14px 0 6px; box-shadow:var(--shadow);}
+  .model h3{font-family:var(--font-display); font-weight:600; font-size:18px; margin:0 0 6px;}
+  .model p{margin:0 0 16px; color:var(--ink-soft); font-size:14px;}
+  .model .grid2{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .model .blk h4{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 9px;}
+  .tagset{display:flex; flex-wrap:wrap; gap:7px;}
+  .pill{font-size:12.5px; font-weight:500; padding:6px 12px; border-radius:99px; background:var(--paper); border:1px solid var(--line); color:var(--ink);}
+  .pill.theme{background:var(--pine-deep); color:#fff; border-color:var(--pine-deep);}
+  .cycle-note{font-size:12.5px; color:var(--ink-soft); background:var(--pres-soft); border:1px solid var(--pres-line); border-radius:12px; padding:11px 15px; margin:14px 0 4px; display:flex; gap:10px; align-items:flex-start;}
+  .cycle-note svg{width:17px; height:17px; color:var(--pres-ink); flex:none; margin-top:1px;}
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:56px; border-top:1px solid var(--line); padding-top:30px;}
+  .team{display:flex; flex-wrap:wrap; gap:34px; margin-bottom:26px;}
+  .resp b{font-family:var(--font-display); font-size:16px; font-weight:600; display:block;}
+  .resp span{font-size:12.5px; color:var(--ink-soft);}
+  .resp .role{display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:4px;}
+  .fnote{font-size:12px; color:var(--ink-faint); max-width:70ch; line-height:1.6;}
+  .fnote b{color:var(--ink-soft);}
+
+  /* filtered state */
+  .filtered-out{display:none !important;}
+  .week.week-empty{display:none;}
+
+  /* reveal animation */
+  @media (prefers-reduced-motion:no-preference){
+    .month, .model{opacity:0; transform:translateY(12px); animation:rise .5s cubic-bezier(.2,.7,.2,1) forwards;}
+    @keyframes rise{to{opacity:1; transform:none;}}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:760px){
+    .wrap,.topbar-inner{padding-left:16px; padding-right:16px;}
+    .legend{grid-template-columns:1fr;}
+    .sessions{grid-template-columns:1fr;}
+    .week{grid-template-columns:52px 1fr; gap:10px;}
+    .week-tab .wn{font-size:22px;}
+    .model .grid2{grid-template-columns:1fr; gap:18px;}
+    .progress-meta{display:none;}
+    .bar{width:96px;}
+    .controls{top:54px;}
+    .brand span{display:none;}
+    .m-range{display:none;}
+  }
+  @media (max-width:440px){
+    .meta-row{gap:14px 18px;}
+    .controls{flex-direction:column; align-items:stretch;}
+    .spacer{display:none;}
+  }
+  *:focus-visible{outline:2.5px solid var(--pine); outline-offset:2px; border-radius:6px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><b>Assessoria NR-1</b><span>Riscos psicossociais</span></div>
+    <div class="progress-wrap">
+      <span class="progress-meta"><b id="pcount">0</b> de <span id="ptotal">0</span> sessões</span>
+      <div class="bar"><i id="pbar"></i></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="eyebrow">Plano de implementação · Gestão de riscos psicossociais</p>
+    <h1>Cronograma de assessoria em saúde mental e NR-1</h1>
+    <p class="lead">Plano prático com datas reais a partir de 13 de julho de 2026. Cada semana combina um turno <strong>presencial</strong> e um turno <strong>on-line</strong>, com as atividades distribuídas conforme a natureza de cada ação.</p>
+
+    <div class="co-chips" style="margin-bottom:24px;">
+      <span class="co-chip"><span class="dot" style="background:var(--pres)"></span>O Capo · Coffee Bar &amp; Restô — 22 colaboradores</span>
+      <span class="co-chip"><span class="dot" style="background:var(--onl)"></span>Marcel Restaurante — 10 colaboradores</span>
+    </div>
+
+    <div class="meta-row">
+      <div class="metric"><b>2</b><span>empresas</span></div>
+      <div class="metric"><b>32</b><span>colaboradores</span></div>
+      <div class="metric"><b>~6</b><span>meses · Etapa 1</span></div>
+      <div class="metric"><b>2</b><span>turnos / semana</span></div>
+      <div class="metric"><b>8h</b><span>por semana (4h+4h)</span></div>
+    </div>
+  </header>
+
+  <!-- LEGEND -->
+  <section class="legend" aria-label="Legenda dos turnos">
+    <div class="leg-card pres">
+      <div class="leg-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V7l6-4 6 4v14M10 9h.01M14 9h.01M10 13h.01M14 13h.01M10 17h4"/></svg>
+      </div>
+      <div>
+        <h3>Turno presencial · <span class="tag-day">Quinta-feira</span></h3>
+        <p><span class="when">8h às 12h</span> · nas unidades. Reservado a ações que exigem presença: entrevistas, observações, grupos focais, reuniões e intervenções coletivas.</p>
+      </div>
+    </div>
+    <div class="leg-card onl">
+      <div class="leg-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <div>
+        <h3>Turno on-line · <span class="tag-day">Sexta-feira</span></h3>
+        <p><span class="when">8h às 12h</span> · remoto. Para o que não exige presença: análise documental, tabulação, transcrições, relatórios e construção da matriz de riscos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="tabs" role="tablist" aria-label="Etapas">
+      <button class="tab" role="tab" aria-selected="true" data-etapa="e1">Etapa 1 · Diagnóstico</button>
+      <button class="tab" role="tab" aria-selected="false" data-etapa="e2">Etapa 2 · Intervenções contínuas</button>
+    </div>
+    <div class="filters">
+      <span class="lbl">Filtrar:</span>
+      <button class="chip" data-filter="todos" aria-pressed="true">Todos</button>
+      <button class="chip pres" data-filter="presencial" aria-pressed="false"><span class="dot" style="background:var(--pres)"></span>Presencial</button>
+      <button class="chip onl" data-filter="online" aria-pressed="false"><span class="dot" style="background:var(--onl)"></span>On-line</button>
+    </div>
+    <span class="spacer"></span>
+    <button class="toggle-all" id="toggleAll">Recolher tudo</button>
+  </div>
+
+  <!-- ETAPA 1 -->
+  <section id="e1">
+    <div class="etapa-head">
+      <div class="kicker">Etapa 1</div>
+      <h2>Diagnóstico e intervenções iniciais</h2>
+      <p class="sub">Do dia 16/07 ao dia 18/12/2026. Percurso de escuta, análise e classificação que culmina na matriz de riscos psicossociais e no plano de ação para atualização do PGR.</p>
+    </div>
+    <div id="e1-months"></div>
+  </section>
+
+  <!-- ETAPA 2 -->
+  <section id="e2" hidden>
+    <div class="etapa-head">
+      <div class="kicker">Etapa 2</div>
+      <h2>Intervenções contínuas e manutenção</h2>
+      <p class="sub">Início após a conclusão da Etapa 1, sem prazo final definido. Segue um ciclo mensal fixo de quatro semanas, repetido a cada mês. Abaixo, o modelo e o primeiro ciclo já com datas reais (janeiro de 2027).</p>
+    </div>
+
+    <div class="model">
+      <h3>Modelo mensal — como cada mês se organiza</h3>
+      <p>As quatro semanas se repetem todo mês. O turno presencial (quinta) concentra o contato direto; o on-line (sexta) cuida do registro e da produção dos relatórios.</p>
+      <div class="grid2">
+        <div class="blk">
+          <h4>Temas das intervenções coletivas (rodízio)</h4>
+          <div class="tagset">
+            <span class="pill theme">Estresse</span>
+            <span class="pill">Comunicação</span>
+            <span class="pill">Conflitos</span>
+            <span class="pill">Assédio</span>
+            <span class="pill">Segurança psicológica</span>
+            <span class="pill">Gestão emocional</span>
+            <span class="pill">Saúde mental</span>
+          </div>
+        </div>
+        <div class="blk">
+          <h4>Indicadores acompanhados mensalmente</h4>
+          <div class="tagset">
+            <span class="pill">Absenteísmo</span>
+            <span class="pill">Acidentes</span>
+            <span class="pill">Conflitos</span>
+            <span class="pill">Afastamentos</span>
+            <span class="pill">Queixas</span>
+          </div>
+        </div>
+      </div>
+      <div class="cycle-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7M21 3v5h-5"/></svg>
+        <span>Ciclo abaixo referente a <b>janeiro/2027</b> (tema do mês: <b>Estresse</b>). A mesma estrutura se repete nos meses seguintes, avançando os temas do rodízio.</span>
+      </div>
+    </div>
+
+    <div id="e2-months"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="team">
+      <div class="resp">
+        <span class="role">Responsável técnica</span>
+        <b>Psic. Thais Gadelha Paula</b>
+        <span>CRP 11/16490</span>
+      </div>
+      <div class="resp">
+        <span class="role">Responsável técnica</span>
+        <b>Psic. Priscilla Faheina de Oliveira</b>
+        <span>CRP 11/15155</span>
+      </div>
+    </div>
+    <p class="fnote">
+      <b>Fortaleza, 02 de julho de 2026.</b><br>
+      Carga horária presencial de 2 turnos híbridos (4h cada) por semana. As datas são uma sugestão prática e podem ser ajustadas conforme a demanda das empresas, feriados e disponibilidade das equipes. Feriados nacionais no período (ex.: 20/11 — Consciência Negra; 24–25/12 — recesso de Natal) já estão sinalizados e têm suas atividades remanejadas.
+    </p>
+  </footer>
+
+</div>
+
+<script>
+/* ---------------- DATA ---------------- */
+var P="presencial", O="online";
+function s(mod,dia,dnum,dmes,titulo,desc,local,extra){
+  var o={mod:mod,dia:dia,dnum:dnum,dmes:dmes,titulo:titulo,desc:desc,local:local};
+  if(extra){for(var k in extra) o[k]=extra[k];}
+  o.id=(mod==P?"p":"o")+"-"+dnum+"-"+dmes;
+  return o;
+}
+
+var ETAPA1=[
+ {mes:1,foco:"Diagnóstico inicial — gestão e documentos",range:"16/07 – 07/08",weeks:[
+   {n:1,sess:[
+     s(P,"Qui","16","JUL","Abertura e alinhamento técnico com a gestão","Kickoff: apresentação da equipe e da metodologia, definição de fluxos e solicitação formal dos documentos.","Nas unidades",{obs:"<b>Documentos solicitados:</b> organograma, PGR vigente, indicadores (absenteísmo, afastamentos, rotatividade, acidentes), descrição de cargos, escalas/jornada e políticas internas."}),
+     s(O,"Sex","17","JUL","Levantamento e análise documental","Leitura dos documentos recebidos e mapeamento inicial da estrutura organizacional.","Remoto")
+   ]},
+   {n:2,sess:[
+     s(P,"Qui","23","JUL","Observação das relações de trabalho","Visita às unidades e identificação dos setores críticos in loco.","O Capo e Marcel"),
+     s(O,"Sex","24","JUL","Consolidação e preparo das entrevistas","Análise documental complementar e roteiro das entrevistas com gestores.","Remoto")
+   ]},
+   {n:3,sess:[
+     s(P,"Qui","30","JUL","Entrevistas com gestores — O Capo","Entendimento da organização do trabalho e da cultura organizacional.","O Capo"),
+     s(O,"Sex","31","JUL","Transcrição e análise preliminar","Organização e análise das entrevistas realizadas.","Remoto")
+   ]},
+   {n:4,sess:[
+     s(P,"Qui","06","AGO","Entrevistas com gestores — Marcel","Entendimento da organização do trabalho e da cultura organizacional.","Marcel"),
+     s(O,"Sex","07","AGO","Relatório cultural — visão da gestão","Escrita do relatório e preparação da devolutiva.","Remoto",{obs:"<b>Devolutiva</b> anexada e entregue à empresa."})
+   ]}
+ ]}
+];
+
+var ETAPA1_RECESS = "Recesso de fim de ano · 24–25/12 (Natal). A Etapa 2 começa na primeira semana útil de janeiro.";
+
+var ETAPA2=[
+ {mes:"Ciclo 1",foco:"Janeiro / 2027 · tema do mês: Estresse",range:"07/01 – 29/01",weeks:[
+   {n:"S1",sess:[
+     s(P,"Qui","07","JAN","Reunião com gestão e lideranças","Avaliação de indicadores e acompanhamento dos planos, dificuldades e suporte técnico.","Nas unidades (pode ser on-line)"),
+     s(O,"Sex","08","JAN","Consolidação e preparo do mês","Indicadores consolidados e materiais das intervenções.","Remoto")
+   ]},
+   {n:"S2",sess:[
+     s(P,"Qui","14","JAN","Intervenção coletiva e acompanhamento","Workshop / roda de conversa (tema: Estresse) e suporte às lideranças nos setores.","Nas unidades"),
+     s(O,"Sex","15","JAN","Materiais e desdobramentos","Apoio pós-intervenção e orientações às lideranças.","Remoto")
+   ]},
+   {n:"S3",sess:[
+     s(P,"Qui","21","JAN","Escuta psicológica e mediação","Escuta institucional e mediação relacional entre gestão e colaboradores.","Nas unidades"),
+     s(O,"Sex","22","JAN","Registros e follow-up","Encaminhamentos e acompanhamento das escutas.","Remoto")
+   ]},
+   {n:"S4",sess:[
+     s(P,"Qui","28","JAN","Visitas técnicas e indicadores","Visitas às unidades e nova avaliação dos indicadores in loco.","O Capo e Marcel"),
+     s(O,"Sex","29","JAN","Relatório mensal","Ações, indicadores, resultados, riscos emergentes e plano do mês seguinte.","Remoto")
+   ]}
+ ]}
+];
+
+/* ---------------- ICONS ---------------- */
+var IC={
+  pres:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V7l6-4 6 4v14"/></svg>',
+  onl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  remote:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r="1"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>',
+  chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8S10.5 3 8 3a2 2 0 0 0 0 4M12 8s1.5-5 4-5a2 2 0 0 1 0 4"/></svg>'
+};
+
+/* ---------------- STORAGE ---------------- */
+var KEY="nr1-cronograma-progress-v1";
+function loadDone(){
+  try{var r=localStorage.getItem(KEY); return r?new Set(JSON.parse(r)):new Set();}
+  catch(e){return new Set();}
+}
+function saveDone(set){
+  try{localStorage.setItem(KEY,JSON.stringify(Array.from(set)));}catch(e){}
+}
+var doneSet=loadDone();
+
+/* ---------------- RENDER ---------------- */
+function locHTML(loc){
+  if(!loc) return "";
+  var icon = /remoto/i.test(loc)?IC.remote:IC.pin;
+  return '<span class="loc">'+icon+loc+'</span>';
+}
+function sessHTML(se){
+  var cls="sess "+(se.mod==P?"pres":"onl");
+  if(se.flag) cls+=" "+se.flag;
+  var modLabel = se.mod==P?"Presencial · Qui":"On-line · Sex";
+  var modIcon = se.mod==P?IC.pres:IC.onl;
+  var checkable = !se.flag;
+  var isDone = doneSet.has(se.id);
+  var h='<article class="'+cls+(isDone?" done":"")+'" data-mod="'+se.mod+'" data-id="'+se.id+'">';
+  if(checkable){
+    h+='<button class="check" data-check="'+se.id+'" aria-label="Marcar como concluída" aria-pressed="'+isDone+'">'+IC.check+'</button>';
+  }
+  h+='<div class="s-top">';
+  h+='<div class="date-badge"><span class="dow">'+se.dia+'</span><span class="dnum">'+se.dnum+'</span><span class="dmes">'+se.dmes+'</span></div>';
+  h+='<div class="s-modinfo"><span class="modtag">'+modIcon+modLabel+'</span><div class="s-time">8h – 12h</div></div>';
+  h+='</div>';
+  h+='<h4 class="s-title">'+se.titulo+'</h4>';
+  h+='<p class="s-desc">'+se.desc+'</p>';
+  if(se.local || se.obs){
+    h+='<div class="s-foot">'+locHTML(se.local)+'</div>';
+  }
+  if(se.obs){h+='<div class="obs">'+se.obs+'</div>';}
+  h+='</article>';
+  return h;
+}
+function monthHTML(m){
+  var h='<div class="month" data-month>';
+  h+='<div class="month-head" role="button" tabindex="0" aria-expanded="true">';
+  h+='<span class="m-index">'+(typeof m.mes==="number"?m.mes:"·")+'</span>';
+  h+='<span><span class="m-title">'+(typeof m.mes==="number"?("Mês "+m.mes):m.mes)+'</span><br><span class="m-focus">'+m.foco+'</span></span>';
+  h+='<span class="m-range">'+m.range+'</span>';
+  h+=IC.chev;
+  h+='</div><div class="weeks">';
+  m.weeks.forEach(function(w){
+    h+='<div class="week"><div class="week-tab"><div class="wk">Semana</div><div class="wn">'+w.n+'</div></div><div class="sessions">';
+    w.sess.forEach(function(se){h+=sessHTML(se);});
+    h+='</div></div>';
+  });
+  h+='</div></div>';
+  return h;
+}
+
+function renderInto(id, data, recess){
+  var html="";
+  data.forEach(function(m){html+=monthHTML(m);});
+  if(recess){
+    html+='<div class="recess">'+IC.gift+'<span><b>Recesso.</b> '+recess+'</span></div>';
+  }
+  document.getElementById(id).innerHTML=html;
+}
+renderInto("e1-months", ETAPA1, ETAPA1_RECESS);
+renderInto("e2-months", ETAPA2, null);
+
+/* ---------------- PROGRESS ---------------- */
+function totalCheckable(){
+  var n=0;
+  [ETAPA1,ETAPA2].forEach(function(et){et.forEach(function(m){m.weeks.forEach(function(w){w.sess.forEach(function(se){if(!se.flag)n++;});});});});
+  return n;
+}
+var TOTAL=totalCheckable();
+function updateProgress(){
+  var done=0;
+  // count only ids that exist in data (avoid stale)
+  var valid=new Set();
+  [ETAPA1,ETAPA2].forEach(function(et){et.forEach(function(m){m.weeks.forEach(function(w){w.sess.forEach(function(se){if(!se.flag)valid.add(se.id);});});});});
+  doneSet.forEach(function(idv){if(valid.has(idv))done++;});
+  document.getElementById("pcount").textContent=done;
+  document.getElementById("ptotal").textContent=TOTAL;
+  document.getElementById("pbar").style.width=(TOTAL?Math.round(done/TOTAL*100):0)+"%";
+}
+document.getElementById("ptotal").textContent=TOTAL;
+updateProgress();
+
+/* ---------------- INTERACTIONS ---------------- */
+// checkbox toggle (event delegation)
+document.body.addEventListener("click", function(e){
+  var btn=e.target.closest("[data-check]");
+  if(btn){
+    var idv=btn.getAttribute("data-check");
+    var card=btn.closest(".sess");
+    if(doneSet.has(idv)){doneSet.delete(idv); card.classList.remove("done"); btn.setAttribute("aria-pressed","false");}
+    else{doneSet.add(idv); card.classList.add("done"); btn.setAttribute("aria-pressed","true");}
+    saveDone(doneSet); updateProgress();
+    return;
+  }
+  var mh=e.target.closest(".month-head");
+  if(mh){ var mo=mh.closest(".month"); var col=mo.classList.toggle("collapsed"); mh.setAttribute("aria-expanded", (!col).toString()); }
+});
+document.body.addEventListener("keydown", function(e){
+  if((e.key==="Enter"||e.key===" ") && e.target.classList && e.target.classList.contains("month-head")){
+    e.preventDefault(); e.target.click();
+  }
+});
+
+// tabs
+var sections={e1:document.getElementById("e1"), e2:document.getElementById("e2")};
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click", function(){
+    document.querySelectorAll(".tab").forEach(function(x){x.setAttribute("aria-selected","false");});
+    t.setAttribute("aria-selected","true");
+    var et=t.getAttribute("data-etapa");
+    sections.e1.hidden = et!=="e1";
+    sections.e2.hidden = et!=="e2";
+    applyFilter();
+  });
+});
+
+// filters
+var currentFilter="todos";
+function applyFilter(){
+  document.querySelectorAll(".sess").forEach(function(c){
+    var mod=c.getAttribute("data-mod");
+    var show = currentFilter==="todos" || mod===currentFilter;
+    c.classList.toggle("filtered-out", !show);
+  });
+  // hide weeks with no visible sessions
+  document.querySelectorAll(".week").forEach(function(w){
+    var vis=w.querySelectorAll(".sess:not(.filtered-out)").length;
+    w.classList.toggle("week-empty", vis===0);
+  });
+}
+document.querySelectorAll(".chip").forEach(function(ch){
+  ch.addEventListener("click", function(){
+    document.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    ch.setAttribute("aria-pressed","true");
+    currentFilter=ch.getAttribute("data-filter");
+    applyFilter();
+  });
+});
+
+// expand / collapse all
+var allCollapsed=false;
+document.getElementById("toggleAll").addEventListener("click", function(){
+  allCollapsed=!allCollapsed;
+  document.querySelectorAll("#e1:not([hidden]) .month, #e2:not([hidden]) .month").forEach(function(m){
+    m.classList.toggle("collapsed", allCollapsed);
+    var head=m.querySelector(".month-head"); if(head) head.setAttribute("aria-expanded",(!allCollapsed).toString());
+  });
+  this.textContent=allCollapsed?"Expandir tudo":"Recolher tudo";
+});
+</script>
+</body>
+</html>
